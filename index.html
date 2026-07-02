@@ -3,2377 +3,509 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>برمجة 2 - C# | منصة دراسية شاملة</title>
+    <title>مرجع سي شارب السريع — قبل الامتحان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Fira+Code:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <style>
       :root {
-        --primary: #6366f1;
-        --primary-dark: #4f46e5;
-        --primary-light: #818cf8;
-        --secondary: #10b981;
-        --accent: #f59e0b;
-        --danger: #ef4444;
-        --dark: #0f172a;
-        --dark-light: #1e293b;
-        --dark-lighter: #334155;
-        --text: #e2e8f0;
-        --text-muted: #94a3b8;
-        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        --bg: #0c0e14;
+        --panel: #141824;
+        --panel2: #191d2b;
+        --line: #262c3d;
+        --violet: #8b7cf6;
+        --violet2: #6d5ce8;
+        --mint: #2dd4a8;
+        --mint-bg: rgba(45, 212, 168, 0.1);
+        --amber: #f5a623;
+        --text: #e8eaf2;
+        --sub: #9aa0b4;
+        --code-bg: #0a0c12;
+        --danger: #ef5c5c;
       }
-
       * {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
       }
-
-      body {
-        font-family: "Tajawal", sans-serif;
-        background: var(--dark);
-        color: var(--text);
-        line-height: 1.8;
-        overflow-x: hidden;
-      }
-
-      ::-webkit-scrollbar {
-        width: 10px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--dark);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--primary);
-        border-radius: 5px;
-      }
-
-      .navbar {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        background: rgba(15, 23, 42, 0.95);
-        backdrop-filter: blur(20px);
-        z-index: 1000;
-        padding: 1rem 2rem;
-        border-bottom: 1px solid rgba(99, 102, 241, 0.2);
-      }
-
-      .nav-container {
-        max-width: 1400px;
-        margin: 0 auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .logo {
-        font-size: 1.8rem;
-        font-weight: 900;
-        background: var(--gradient-1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--text-muted);
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s;
-        position: relative;
-      }
-
-      .nav-links a:hover {
-        color: var(--primary-light);
-      }
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -5px;
-        right: 0;
-        width: 0;
-        height: 2px;
-        background: var(--primary);
-        transition: width 0.3s;
-      }
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        overflow: hidden;
-        padding: 6rem 2rem 2rem;
-      }
-
-      .hero-bg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background:
-          radial-gradient(
-            circle at 20% 50%,
-            rgba(99, 102, 241, 0.15) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 20%,
-            rgba(16, 185, 129, 0.1) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 50% 80%,
-            rgba(245, 158, 11, 0.1) 0%,
-            transparent 50%
-          );
-      }
-      .code-float {
-        position: absolute;
-        font-family: "Fira Code", monospace;
-        font-size: 0.85rem;
-        color: rgba(99, 102, 241, 0.3);
-        animation: float 6s ease-in-out infinite;
-        pointer-events: none;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-20px);
-        }
-      }
-
-      .hero-content {
-        text-align: center;
-        z-index: 1;
-        max-width: 900px;
-      }
-
-      .hero-badge {
-        display: inline-block;
-        padding: 0.5rem 1.5rem;
-        background: rgba(99, 102, 241, 0.2);
-        border: 1px solid var(--primary);
-        border-radius: 50px;
-        color: var(--primary-light);
-        font-weight: 600;
-        margin-bottom: 2rem;
-        animation: pulse 2s infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
-        }
-        50% {
-          box-shadow: 0 0 0 15px rgba(99, 102, 241, 0);
-        }
-      }
-
-      .hero h1 {
-        font-size: 4rem;
-        font-weight: 900;
-        margin-bottom: 1.5rem;
-        line-height: 1.2;
-      }
-
-      .hero h1 span {
-        background: var(--gradient-1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .hero p {
-        font-size: 1.3rem;
-        color: var(--text-muted);
-        margin-bottom: 2.5rem;
-      }
-
-      .hero-stats {
-        display: flex;
-        justify-content: center;
-        gap: 3rem;
-        margin-top: 3rem;
-      }
-
-      .stat-item {
-        text-align: center;
-      }
-      .stat-number {
-        font-size: 2.5rem;
-        font-weight: 900;
-        background: var(--gradient-3);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      .stat-label {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-      }
-
-      .section {
-        padding: 5rem 2rem;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .section-header {
-        text-align: center;
-        margin-bottom: 4rem;
-      }
-
-      .section-header h2 {
-        font-size: 2.5rem;
-        font-weight: 900;
-        margin-bottom: 1rem;
-      }
-
-      .section-header p {
-        color: var(--text-muted);
-        font-size: 1.1rem;
-      }
-
-      .lectures-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 2rem;
-      }
-
-      .lecture-card {
-        background: var(--dark-light);
-        border-radius: 20px;
-        padding: 2rem;
-        border: 1px solid rgba(99, 102, 241, 0.1);
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .lecture-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: var(--gradient-1);
-      }
-
-      .lecture-card:hover {
-        transform: translateY(-10px);
-        box-shadow: var(--shadow);
-        border-color: rgba(99, 102, 241, 0.3);
-      }
-
-      .lecture-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 50px;
-        height: 50px;
-        background: var(--gradient-1);
-        border-radius: 15px;
-        font-size: 1.3rem;
-        font-weight: 900;
-        margin-bottom: 1rem;
-      }
-
-      .lecture-card h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .type-badge {
-        display: inline-block;
-        padding: 0.25rem 0.75rem;
-        border-radius: 50px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        margin-left: 0.5rem;
-      }
-      .type-theory {
-        background: rgba(99, 102, 241, 0.2);
-        color: var(--primary-light);
-      }
-      .type-practical {
-        background: rgba(16, 185, 129, 0.2);
-        color: var(--secondary);
-      }
-
-      .lecture-topics {
-        list-style: none;
-        margin-top: 1rem;
-      }
-
-      .lecture-topics li {
-        padding: 0.5rem 0;
-        color: var(--text-muted);
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.95rem;
-      }
-
-      .lecture-topics li i {
-        color: var(--primary);
-        font-size: 0.8rem;
-      }
-
-      .content-section {
-        background: var(--dark-light);
-        border-radius: 24px;
-        padding: 3rem;
-        margin-bottom: 3rem;
-        border: 1px solid rgba(99, 102, 241, 0.1);
-      }
-
-      .content-section h3 {
-        font-size: 1.8rem;
-        margin-bottom: 1.5rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .content-section h3 i {
-        color: var(--primary);
-      }
-
-      .code-block {
-        background: #1e1e2e;
-        border-radius: 16px;
-        padding: 1.5rem;
-        margin: 1.5rem 0;
-        border: 1px solid rgba(99, 102, 241, 0.2);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .code-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .code-lang {
-        font-family: "Fira Code", monospace;
-        font-size: 0.8rem;
-        color: var(--primary-light);
-        background: rgba(99, 102, 241, 0.2);
-        padding: 0.25rem 0.75rem;
-        border-radius: 6px;
-      }
-
-      .code-block pre {
-        font-family: "Fira Code", monospace;
-        font-size: 0.9rem;
-        line-height: 1.8;
-        overflow-x: auto;
-        color: #cdd6f4;
-      }
-
-      .code-block code {
-        font-family: "Fira Code", monospace;
-      }
-
-      .explain-box {
-        background: rgba(99, 102, 241, 0.1);
-        border-right: 4px solid var(--primary);
-        padding: 1.5rem;
-        border-radius: 12px;
-        margin: 1.5rem 0;
-      }
-
-      .explain-box.warning {
-        background: rgba(245, 158, 11, 0.1);
-        border-right-color: var(--accent);
-      }
-
-      .explain-box.danger {
-        background: rgba(239, 68, 68, 0.1);
-        border-right-color: var(--danger);
-      }
-
-      .explain-box.success {
-        background: rgba(16, 185, 129, 0.1);
-        border-right-color: var(--secondary);
-      }
-
-      .explain-box h4 {
-        margin-bottom: 0.5rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .comparison-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 1.5rem 0;
-        border-radius: 12px;
-        overflow: hidden;
-      }
-
-      .comparison-table th {
-        background: var(--primary);
-        color: white;
-        padding: 1rem;
-        text-align: right;
-        font-weight: 700;
-      }
-
-      .comparison-table td {
-        padding: 1rem;
-        border-bottom: 1px solid rgba(99, 102, 241, 0.2);
-        background: rgba(30, 41, 59, 0.5);
-      }
-
-      .comparison-table tr:hover td {
-        background: rgba(99, 102, 241, 0.1);
-      }
-
-      .tabs-container {
-        margin: 2rem 0;
-      }
-
-      .tabs-nav {
-        display: flex;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-        flex-wrap: wrap;
-      }
-
-      .tab-btn {
-        padding: 0.75rem 1.5rem;
-        background: var(--dark-lighter);
-        border: none;
-        color: var(--text-muted);
-        border-radius: 10px;
-        cursor: pointer;
-        font-family: "Tajawal", sans-serif;
-        font-weight: 600;
-        transition: all 0.3s;
-      }
-
-      .tab-btn.active {
-        background: var(--primary);
-        color: white;
-      }
-
-      .tab-btn:hover:not(.active) {
-        background: rgba(99, 102, 241, 0.2);
-        color: var(--text);
-      }
-
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-        animation: fadeIn 0.4s ease;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .method-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-        margin: 2rem 0;
-      }
-
-      .method-card {
-        background: rgba(30, 41, 59, 0.8);
-        border-radius: 16px;
-        padding: 1.5rem;
-        border: 1px solid rgba(99, 102, 241, 0.15);
-        transition: all 0.3s;
-      }
-
-      .method-card:hover {
-        transform: scale(1.02);
-        border-color: var(--primary);
-      }
-
-      .method-card h4 {
-        color: var(--primary-light);
-        margin-bottom: 0.75rem;
-        font-family: "Fira Code", monospace;
-        font-size: 1rem;
-      }
-
-      .method-card p {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-      }
-
-      .output-box {
-        background: #0c0c0c;
-        border-radius: 12px;
-        padding: 1rem 1.5rem;
-        margin: 1rem 0;
-        font-family: "Fira Code", monospace;
-        font-size: 0.85rem;
-        color: #00ff00;
-        border: 1px solid #333;
-      }
-
-      .output-box::before {
-        content: "Output:";
-        display: block;
-        color: #666;
-        margin-bottom: 0.5rem;
-        font-size: 0.75rem;
-      }
-
-      footer {
-        background: var(--dark-light);
-        padding: 3rem 2rem;
-        text-align: center;
-        border-top: 1px solid rgba(99, 102, 241, 0.2);
-        margin-top: 5rem;
-      }
-
-      .footer-designer {
-        font-size: 1.5rem;
-        font-weight: 900;
-        background: var(--gradient-1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-top: 1rem;
-        letter-spacing: 2px;
-      }
-
-      .footer-sub {
-        color: var(--text-muted);
-        margin-top: 0.5rem;
-        font-size: 1rem;
-      }
-
-      @media (max-width: 768px) {
-        .hero h1 {
-          font-size: 2.5rem;
-        }
-        .nav-links {
-          display: none;
-        }
-        .lectures-grid {
-          grid-template-columns: 1fr;
-        }
-        .hero-stats {
-          flex-direction: column;
-          gap: 1.5rem;
-        }
-      }
-
       html {
         scroll-behavior: smooth;
       }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Cairo", sans-serif;
+        line-height: 1.7;
+        padding-bottom: 80px;
+      }
+      code,
+      pre,
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+        direction: ltr;
+      }
 
-      .highlight {
-        background: rgba(99, 102, 241, 0.3);
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
+      /* ===== Progress bar ===== */
+      .progress-wrap {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 4px;
+        background: var(--line);
+        z-index: 200;
+      }
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--violet2), var(--mint));
+        transition: width 0.1s;
+      }
+
+      /* ===== Header ===== */
+      header {
+        padding: 36px 20px 20px;
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .exam-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--mint-bg);
+        color: var(--mint);
+        border: 1px solid rgba(45, 212, 168, 0.3);
+        padding: 6px 16px;
+        border-radius: 100px;
+        font-size: 13px;
         font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .exam-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--mint);
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+      h1 {
+        font-size: clamp(26px, 5vw, 40px);
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+      .sub {
+        color: var(--sub);
+        font-size: 15px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* ===== Timer ===== */
+      .timer-box {
+        margin-top: 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 10px 20px;
+        border-radius: 14px;
+      }
+      .timer-box span.label {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .timer-box span.time {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--amber);
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      /* ===== Sticky nav / TOC ===== */
+      .toc-sticky {
+        position: sticky;
+        top: 4px;
+        z-index: 100;
+        background: rgba(12, 14, 20, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .toc-sticky::-webkit-scrollbar {
+        height: 4px;
+      }
+      .toc-sticky::-webkit-scrollbar-thumb {
+        background: var(--line);
+        border-radius: 4px;
+      }
+      .toc-inner {
+        display: inline-flex;
+        gap: 8px;
+        direction: rtl;
+      }
+      .toc-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        color: var(--sub);
+        padding: 7px 14px;
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        flex-shrink: 0;
+        transition: 0.15s;
+      }
+      .toc-pill:hover {
+        border-color: var(--violet);
+        color: var(--text);
+      }
+      .toc-pill .n {
+        background: var(--violet2);
+        color: #fff;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      /* ===== Main container ===== */
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 18px;
+      }
+
+      /* ===== Lecture section ===== */
+      .lecture {
+        margin-bottom: 56px;
+        scroll-margin-top: 64px;
+      }
+      .lecture-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .lecture-num {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--violet2), var(--violet));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 19px;
+        color: #fff;
+      }
+      .lecture-title {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .lecture-tags {
+        display: flex;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .tag {
+        font-size: 11.5px;
+        padding: 3px 10px;
+        border-radius: 100px;
+        font-weight: 600;
+      }
+      .tag.theory {
+        background: rgba(139, 124, 246, 0.15);
+        color: var(--violet);
+      }
+      .tag.practice {
+        background: var(--mint-bg);
+        color: var(--mint);
+      }
+
+      /* ===== Topic block ===== */
+      .topic {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+      }
+      .topic-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16.5px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+      .topic-title::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--mint);
+        flex-shrink: 0;
+      }
+      .topic p {
+        color: var(--sub);
+        font-size: 14.5px;
+        margin-bottom: 10px;
+      }
+      .topic p:last-child {
+        margin-bottom: 0;
+      }
+      .topic strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .topic ul {
+        padding-inline-start: 20px;
+        color: var(--sub);
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .topic li {
+        margin-bottom: 4px;
+      }
+      .topic li strong {
+        color: var(--text);
+      }
+
+      /* ===== Code blocks ===== */
+      .code-block {
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 12px 0;
+        direction: ltr;
+      }
+      .code-label {
+        background: var(--panel2);
+        padding: 7px 14px;
+        font-size: 11.5px;
+        color: var(--sub);
+        border-bottom: 1px solid var(--line);
+        font-family: "IBM Plex Mono", monospace;
+        display: flex;
+        justify-content: space-between;
+      }
+      .code-block pre {
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-size: 13px;
+        color: #d4d8e8;
+        line-height: 1.6;
+      }
+      .code-block .c1 {
+        color: #5c6280;
+      } /* comments */
+      .code-block .kw {
+        color: #c792ea;
+      } /* keywords */
+      .code-block .tp {
+        color: #82aaff;
+      } /* types */
+      .code-block .st {
+        color: #c3e88d;
+      } /* strings */
+      .code-block .nm {
+        color: #f78c6c;
+      } /* numbers */
+      .code-block .mt {
+        color: #ffcb6b;
+      } /* method names */
+
+      /* ===== Rule table (for comparisons) ===== */
+      .rule-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 13.5px;
+      }
+      .rule-table th {
+        background: var(--panel2);
+        color: var(--violet);
+        padding: 9px 12px;
+        text-align: right;
+        font-weight: 700;
+        border-bottom: 1px solid var(--line);
+      }
+      .rule-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        color: var(--sub);
+      }
+      .rule-table tr:last-child td {
+        border-bottom: none;
+      }
+      .rule-table td:first-child,
+      .rule-table th:first-child {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ===== Warning / tip boxes ===== */
+      .box {
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 12px 0;
+        font-size: 13.5px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .box.warn {
+        background: rgba(245, 166, 35, 0.08);
+        border: 1px solid rgba(245, 166, 35, 0.25);
+      }
+      .box.warn .ico {
+        color: var(--amber);
+      }
+      .box.tip {
+        background: rgba(139, 124, 246, 0.08);
+        border: 1px solid rgba(139, 124, 246, 0.25);
+      }
+      .box.tip .ico {
+        color: var(--violet);
+      }
+      .box .ico {
+        font-weight: 900;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .box .txt {
+        color: var(--sub);
+      }
+      .box .txt strong {
+        color: var(--text);
+      }
+
+      /* ===== Quick review chips at end of each lecture ===== */
+      .quick-review {
+        background: var(--panel2);
+        border: 1px dashed var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-top: 18px;
+      }
+      .quick-review .qr-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--mint);
+        margin-bottom: 8px;
+      }
+      .quick-review ul {
+        padding-inline-start: 18px;
+        font-size: 13.5px;
+        color: var(--sub);
+      }
+      .quick-review li {
+        margin-bottom: 5px;
+      }
+
+      /* ===== Back to top ===== */
+      .back-top {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 150;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--violet2);
+        color: #fff;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(109, 92, 232, 0.4);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+      }
+      .back-top.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--sub);
+        font-size: 13px;
+        padding: 30px 20px 10px;
+      }
+
+      @media (max-width: 640px) {
+        .lecture-title {
+          font-size: 19px;
+        }
+        .topic {
+          padding: 16px;
+        }
+        .code-block pre {
+          font-size: 12px;
+        }
       }
     </style>
   </head>
   <body>
-    <nav class="navbar">
-      <div class="nav-container">
-        <div class="logo">
-          <i class="fas fa-code"></i>
-          برمجة 2 - C#
-        </div>
-        <ul class="nav-links">
-          <li><a href="#home">الرئيسية</a></li>
-          <li><a href="#lectures">المحاضرات</a></li>
-          <li><a href="#topics">المواضيع</a></li>
-          <li><a href="#code">الأكواد</a></li>
-          <li><a href="#exercises">التمارين</a></li>
-        </ul>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header>
+      <div class="exam-badge"><span class="dot"></span> جاهز للامتحان</div>
+      <h1>مرجع سي شارب السريع</h1>
+      <p class="sub">
+        شرح مركّز لكل نقاط المحاضرات 1 إلى 10 — بالترتيب، بأمثلة كود، وبدون حشو
+      </p>
+      <div class="timer-box">
+        <span class="label">الوقت المتبقي:</span>
+        <span class="time" id="examTimer">02:00:00</span>
       </div>
+    </header>
+
+    <nav class="toc-sticky">
+      <div class="toc-inner" id="tocInner"></div>
     </nav>
-    <section class="hero" id="home">
-      <div class="hero-bg"></div>
-      <div class="code-float" style="top: 20%; left: 10%">
-        class Program { }
-      </div>
-      <div class="code-float" style="top: 30%; right: 15%; animation-delay: 1s">
-        static void Main()
-      </div>
-      <div
-        class="code-float"
-        style="bottom: 25%; left: 20%; animation-delay: 2s"
-      >
-        Console.WriteLine("");
-      </div>
-      <div
-        class="code-float"
-        style="bottom: 35%; right: 10%; animation-delay: 3s"
-      >
-        public class Car { }
-      </div>
 
-      <div class="hero-content">
-        <div class="hero-badge">
-          <i class="fas fa-graduation-cap"></i>
-          السنة الثانية - كلية الحاسوب
-        </div>
-        <h1>
-          دليلك الشامل لدراسة<br />
-          <span>برمجة 2 - C#</span>
-        </h1>
-        <p>
-          منصة تعليمية متكاملة تغطي جميع محاضرات المادة النظرية والعملية<br />
-          مع شرح مفصل، أمثلة عملية، وتمارين تفاعلية
-        </p>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-number">10</div>
-            <div class="stat-label">محاضرات نظرية</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">9</div>
-            <div class="stat-label">محاضرات عملية</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">50+</div>
-            <div class="stat-label">موضوع برمجي</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">100+</div>
-            <div class="stat-label">مثال برمجي</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <main id="mainContent"></main>
 
-    <section class="section" id="lectures">
-      <div class="section-header">
-        <h2><i class="fas fa-book-open"></i> نظرة عامة على المحاضرات</h2>
-        <p>جميع المحاضرات النظرية والعملية مرتبة ومنظمة للدراسة الفعالة</p>
-      </div>
+    <button class="back-top" id="backTop">↑</button>
 
-      <div class="lectures-grid">
-        <div class="lecture-card">
-          <div class="lecture-number">1</div>
-          <h3>المحاضرة الأولى</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> مقدمة في لغة C#</li>
-            <li><i class="fas fa-check-circle"></i> أنواع البيانات والتحويل</li>
-            <li><i class="fas fa-check-circle"></i> التحويل الضمني والصريح</li>
-            <li>
-              <i class="fas fa-check-circle"></i> Convert, Parse, TryParse
-            </li>
-            <li><i class="fas fa-check-circle"></i> Casting بين الأنواع</li>
-          </ul>
-        </div>
+    <footer>ركّز على الأمثلة العملية — بالتوفيق 🍀</footer>
+    <footer><h2>Designed By Hamza Omar</h2></footer>
 
-        <div class="lecture-card">
-          <div class="lecture-number">2</div>
-          <h3>المحاضرة الثانية</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> المترجمات Compilers</li>
-            <li><i class="fas fa-check-circle"></i> المفسرات Interpreters</li>
-            <li><i class="fas fa-check-circle"></i> البرمجة الكائنية OOP</li>
-            <li>
-              <i class="fas fa-check-circle"></i> الصفوف Classes والكائنات
-              Objects
-            </li>
-            <li><i class="fas fa-check-circle"></i> الدوال Methods</li>
-            <li>
-              <i class="fas fa-check-circle"></i> معدلات الوصول Access Modifiers
-            </li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">3</div>
-          <h3>المحاضرة الثالثة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> استدعاء الدوال</li>
-            <li><i class="fas fa-check-circle"></i> تمرير المعاملات</li>
-            <li><i class="fas fa-check-circle"></i> return statement</li>
-            <li><i class="fas fa-check-circle"></i> برنامج آلة حاسبة متكامل</li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">4</div>
-          <h3>المحاضرة الرابعة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> params مع المصفوفات</li>
-            <li>
-              <i class="fas fa-check-circle"></i> التحميل الزائد Overloading
-            </li>
-            <li><i class="fas fa-check-circle"></i> المصفوفات والدوال</li>
-            <li>
-              <i class="fas fa-check-circle"></i> Pass by Value vs Reference
-            </li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">5</div>
-          <h3>المحاضرة الخامسة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> الحقول Fields</li>
-            <li><i class="fas fa-check-circle"></i> الخصائص Properties</li>
-            <li>
-              <i class="fas fa-check-circle"></i> Full Property vs Auto Property
-            </li>
-            <li><i class="fas fa-check-circle"></i> this keyword</li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">6</div>
-          <h3>المحاضرة السادسة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> Partial Classes</li>
-            <li><i class="fas fa-check-circle"></i> Static Fields</li>
-            <li><i class="fas fa-check-circle"></i> Constructors</li>
-            <li>
-              <i class="fas fa-check-circle"></i> this Constructor Chaining
-            </li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">7</div>
-          <h3>المحاضرة السابعة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> تهيئة الكائنات بالخصائص</li>
-            <li><i class="fas fa-check-circle"></i> break و return</li>
-            <li><i class="fas fa-check-circle"></i> معدلات الوصول التفصيلية</li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">8</div>
-          <h3>المحاضرة الثامنة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> السلاسل النصية Strings</li>
-            <li>
-              <i class="fas fa-check-circle"></i> IndexOf, Substring, Split
-            </li>
-            <li><i class="fas fa-check-circle"></i> ToLower, ToUpper, Trim</li>
-            <li>
-              <i class="fas fa-check-circle"></i> StartsWith, Replace, Remove
-            </li>
-            <li><i class="fas fa-check-circle"></i> Compare, Length</li>
-          </ul>
-        </div>
-        <div class="lecture-card">
-          <div class="lecture-number">9</div>
-          <h3>المحاضرة التاسعة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <span class="type-badge type-practical">عملي</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> FileStream</li>
-            <li><i class="fas fa-check-circle"></i> FileMode و FileAccess</li>
-            <li>
-              <i class="fas fa-check-circle"></i> القراءة والكتابة بالبايتات
-            </li>
-            <li>
-              <i class="fas fa-check-circle"></i> StreamWriter و StreamReader
-            </li>
-          </ul>
-        </div>
-
-        <div class="lecture-card">
-          <div class="lecture-number">10</div>
-          <h3>المحاضرة العاشرة</h3>
-          <span class="type-badge type-theory">نظري</span>
-          <ul class="lecture-topics">
-            <li><i class="fas fa-check-circle"></i> Stream مفهوم عام</li>
-            <li><i class="fas fa-check-circle"></i> StreamWriter بالتفصيل</li>
-            <li><i class="fas fa-check-circle"></i> StreamReader بالتفصيل</li>
-            <li><i class="fas fa-check-circle"></i> using statement</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="topics">
-      <div class="section-header">
-        <h2><i class="fas fa-laptop-code"></i> الشرح التفصيلي للمواضيع</h2>
-        <p>شرح عميق لأهم المواضيع مع أمثلة عملية وتحليل دقيق</p>
-      </div>
-
-      <!-- Topic 1: Data Types & Conversion -->
-      <div class="content-section">
-        <h3>
-          <i class="fas fa-exchange-alt"></i> 1. أنواع البيانات والتحويل بينها
-        </h3>
-
-        <div class="explain-box">
-          <h4>
-            <i class="fas fa-info-circle"></i> التحويل الضمني Implicit
-            Conversion
-          </h4>
-          <p>
-            يقوم به المترجم تلقائياً عندما يكون التحويل آمناً وبدون فقدان
-            للبيانات. يتم تحويل النوع الأصغر إلى النوع الأكبر.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>int x = 11;
-double y = x;        // ✓ تحويل ضمني - آمن
-Console.WriteLine(y); // Output: 11</code></pre>
-        </div>
-
-        <div class="explain-box warning">
-          <h4>
-            <i class="fas fa-exclamation-triangle"></i> التحويل الصريح Explicit
-            Conversion (Casting)
-          </h4>
-          <p>
-            يستخدم عندما يحدث فقدان للبيانات أو عند التحويل من نوع أكبر إلى نوع
-            أصغر. يتطلب تدخل المبرمج.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>double x = 9.8;
-int y = (int)x;      // ✓ تحويل صريح - فقدان الكسر
-Console.WriteLine(y); // Output: 9
-
-// ❌ خطأ: لا يمكن تحويل string مباشرة بـ casting
-string str = "abc";
-bool d = (bool)str;  // Compile Error!</code></pre>
-        </div>
-
-        <div class="explain-box success">
-          <h4><i class="fas fa-check-circle"></i> طرق التحويل الآمنة</h4>
-        </div>
-
-        <table class="comparison-table">
-          <tr>
-            <th>الطريقة</th>
-            <th>الوصف</th>
-            <th>عند الفشل</th>
-            <th>الاستخدام الأمثل</th>
-          </tr>
-          <tr>
-            <td><code>Convert.ToXxx()</code></td>
-            <td>تحويل عام بين الأنواع</td>
-            <td>يرمي Exception</td>
-            <td>عندما تكون البيانات مضمونة</td>
-          </tr>
-          <tr>
-            <td><code>int.Parse()</code></td>
-            <td>تحويل string إلى رقم</td>
-            <td>يرمي FormatException</td>
-            <td>المدخلات الموثوقة</td>
-          </tr>
-          <tr>
-            <td><code>int.TryParse()</code></td>
-            <td>تحويل آمن مع نتيجة boolean</td>
-            <td>يرجع false</td>
-            <td>مدخلات المستخدم - الأكثر أماناً</td>
-          </tr>
-        </table>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>// مثال على Convert
-string x = "10.9";
-double y = Convert.ToDouble(x);  // ✓ 10.9
-
-// مثال على Parse
-string str = "123";
-int num = int.Parse(str);         // ✓ 123
-
-// مثال على TryParse - الأكثر أماناً
-string input = "1000.2";
-double result;
-bool success = double.TryParse(input, out result);
-// success = true, result = 1000.2
-
-// تحويل char إلى int (ASCII)
-char c = 'a';
-int ascii = Convert.ToInt32(c);  // 97
-
-// تحويل إلى أنظمة عددية مختلفة
-int x = 1500;
-string binary = Convert.ToString(x, 2);   // "10111011100"
-string hex = Convert.ToString(x, 16);       // "5dc"</code></pre>
-        </div>
-
-        <div class="explain-box danger">
-          <h4><i class="fas fa-times-circle"></i> أخطاء شائعة في التحويل</h4>
-          <p>
-            عندما يكون النص غير صالح للتحويل، ترمي Parse و Convert استثناءً.
-            دائماً استخدم TryParse مع مدخلات المستخدم.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - أخطاء</span>
-          </div>
-          <pre><code>string x = "abc";
-int y = Convert.ToInt32(x);   // ❌ FormatException!
-int z = int.Parse(x);          // ❌ FormatException!
-
-// الحل الآمن:
-int num;
-bool ok = int.TryParse("abc", out num);  // ok = false, num = 0
-// لا يحدث Exception!</code></pre>
-        </div>
-      </div>
-
-      <!-- Topic 2: OOP Basics -->
-      <div class="content-section">
-        <h3><i class="fas fa-cube"></i> 2. البرمجة الكائنية التوجه OOP</h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-lightbulb"></i> الفرق بين Class و Object</h4>
-          <p>
-            <strong>الفئة (Class):</strong> هي القالب أو المخطط الذي يحدد
-            الخصائص (Attributes) والسلوكيات (Methods).<br />
-            <strong>الكائن (Object):</strong> هو نسخة ملموسة من الفئة، يمتلك
-            قيماً فريدة لخصائصه.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>// تعريف الفئة (القالب)
-class Car
-{
-    // الخصائص (Attributes)
-    public string Model;
-    public string Color;
-
-    // السلوكيات (Methods)
-    public void MoveOn()
-    {
-        Console.WriteLine("Car is moving");
-    }
-
-    public void MoveDown()
-    {
-        Console.WriteLine("Car stopped");
-    }
-}
-
-// إنشاء كائنات من الفئة
-class Program
-{
-    static void Main(string[] args)
-    {
-        Car bmw = new Car();
-        bmw.Model = "BMW";
-        bmw.Color = "Red";
-
-        Car kia = new Car();
-        kia.Model = "KIA";
-        kia.Color = "White";
-
-        bmw.MoveOn();  // كل كائن له قيمه الخاصة
-    }
-}</code></pre>
-        </div>
-
-        <div class="explain-box warning">
-          <h4>
-            <i class="fas fa-shield-alt"></i> معدلات الوصول Access Modifiers
-          </h4>
-        </div>
-
-        <table class="comparison-table">
-          <tr>
-            <th>المعدل</th>
-            <th>نفس الكلاس</th>
-            <th>الخارج</th>
-            <th>الوارث</th>
-            <th>نفس المشروع</th>
-          </tr>
-          <tr>
-            <td><code>public</code></td>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <td><code>private</code></td>
-            <td>✓</td>
-            <td>✗</td>
-            <td>✗</td>
-            <td>✗</td>
-          </tr>
-          <tr>
-            <td><code>protected</code></td>
-            <td>✓</td>
-            <td>✗</td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <td><code>internal</code></td>
-            <td>✓</td>
-            <td>✓ (نفس المشروع)</td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <td><code>protected internal</code></td>
-            <td>✓</td>
-            <td>✓ (نفس المشروع)</td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-        </table>
-      </div>
-
-      <!-- Topic 3: Methods -->
-      <div class="content-section">
-        <h3>
-          <i class="fas fa-function"></i> 3. الدوال Methods - التعمق الكامل
-        </h3>
-
-        <div class="tabs-container">
-          <div class="tabs-nav">
-            <button class="tab-btn active" onclick="showTab('tab1')">
-              تعريف الدالة
-            </button>
-            <button class="tab-btn" onclick="showTab('tab2')">
-              تمرير بالقيمة
-            </button>
-            <button class="tab-btn" onclick="showTab('tab3')">
-              تمرير بالمرجع
-            </button>
-            <button class="tab-btn" onclick="showTab('tab4')">
-              out parameter
-            </button>
-            <button class="tab-btn" onclick="showTab('tab5')">params</button>
-          </div>
-
-          <div id="tab1" class="tab-content active">
-            <div class="code-block">
-              <pre><code>// هيكل الدالة الكامل
-[modifiers] [return-type] [name]([parameters])
-{
-    // body
-    [return value;]
-}
-
-// مثال عملي
-public static int sum(int a, int b)
-{
-    return a + b;
-}
-
-// دالة void لا ترجع قيمة
-public static void print()
-{
-    Console.WriteLine("hello");
-}
-
-// دالة مع قيمة افتراضية
-public static void greet(string name = "Guest")
-{
-    Console.WriteLine("Hello " + name);
-}
-// greet();        // Hello Guest
-// greet("Ali");   // Hello Ali</code></pre>
-            </div>
-          </div>
-
-          <div id="tab2" class="tab-content">
-            <div class="explain-box">
-              <h4>Pass by Value (الافتراضي)</h4>
-              <p>
-                يتم إرسال نسخة من القيمة إلى الدالة. أي تغيير داخل الدالة لا
-                يؤثر على المتغير الأصلي.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>public static void square(int x)
-{
-    x = x * x;
-    Console.WriteLine("x=" + x);  // x=25
-}
-
-static void Main()
-{
-    int num = 5;
-    square(num);
-    Console.WriteLine("num=" + num);  // num=5 (لم يتغير!)
-}</code></pre>
-            </div>
-            <div class="output-box">
-              x=25<br />
-              num=5
-            </div>
-          </div>
-
-          <div id="tab3" class="tab-content">
-            <div class="explain-box">
-              <h4>Pass by Reference (using ref)</h4>
-              <p>
-                يتم إرسال عنوان المتغير نفسه (وليس نسخة). أي تعديل داخل الدالة
-                يؤثر على المتغير الأصلي مباشرة.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>public static void square(ref int x)
-{
-    x = x * x;
-    Console.WriteLine("x=" + x);  // x=25
-}
- static void Main()
-{
-    int num = 5;
-    square(ref num);
-    Console.WriteLine("num=" + num);  // num=25 (تغير!)
-}</code></pre>
-            </div>
-            <div class="output-box">
-              x=25<br />
-              num=25
-            </div>
-          </div>
-
-          <div id="tab4" class="tab-content">
-            <div class="explain-box">
-              <h4>out Parameter</h4>
-              <p>
-                يستخدم لإرجاع قيمة من الدالة دون الحاجة لإدخال قيمة أولية. يجب
-                تعيين قيمة له داخل الدالة.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>public static void square(out int result, int x)
-{
-    result = x * x;  // يجب تعيين قيمة لـ result
-}
-
-static void Main()
-{
-    int num = 5;
-    int res;
-    square(out res, num);
-    Console.WriteLine("res=" + res);   // res=25
-    Console.WriteLine("num=" + num);   // num=5
-}</code></pre>
-            </div>
-            <div class="explain-box success">
-              <h4>الفرق بين ref و out</h4>
-              <p>
-                <strong>ref:</strong> يتطلب تهيئة المتغير قبل الإرسال، يمكن
-                القراءة والكتابة.<br />
-                <strong>out:</strong> لا يتطلب تهيئة، يجب تعيين قيمة داخل
-                الدالة.
-              </p>
-            </div>
-          </div>
-
-          <div id="tab5" class="tab-content">
-            <div class="explain-box">
-              <h4>params - عدد غير محدد من المعاملات</h4>
-            </div>
-            <div class="code-block">
-              <pre><code>static long Multiply(params int[] numbers)
-{
-    long result = 1;
-    foreach (int n in numbers)
-        result *= n;
-    return result;
-}
-
-// استدعاءات مختلفة:
-Multiply();                    // 1
-Multiply(2);                   // 2
-Multiply(2, 3, 4);            // 24
-Multiply(new int[] {1,3,5});  // 15</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Topic 4: String Methods -->
-      <div class="content-section">
-        <h3>
-          <i class="fas fa-font"></i> 4. دوال السلاسل النصية String Methods
-        </h3>
-
-        <div class="method-grid">
-          <div class="method-card">
-            <h4>IndexOf(string)</h4>
-            <p>
-              يبحث عن موقع أول ظهور لحرف أو كلمة. يرجع -1 إذا لم يوجد. حساس
-              لحالة الأحرف.
-            </p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"I love Java".IndexOf("J");   // 7
-"I love Java".IndexOf("W");   // -1
-"I love Java".IndexOf("lo");  // 2
-"I love Java".IndexOf("a",2); // 8 (يبدأ من index 2)</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Substring(start, length)</h4>
-            <p>يستخرج جزء من النص بدءاً من موقع معين بعدد محدد من الأحرف.</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"C#-is-very powerful".Substring(0,4);  // "C#-i"
-"Programming".Substring(0,4);           // "Prog"
-"Programming".Substring(3);               // "gramming"</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Split(char)</h4>
-            <p>يقسم النص إلى مصفوفة بناءً على فاصل معين (مسافة، - ، إلخ).</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"C# is very powerful".Split(' ');
-// ["C#", "is", "very", "powerful"]
-
-"C#-is-very powerful".Split('-');
-// ["C#", "is", "very powerful"]</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>StartsWith(string)</h4>
-            <p>يتحقق هل النص يبدأ بكلمة أو حرف معين. يرجع true أو false.</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"C#-is-very".StartsWith("A");   // false
-"C#-is-very".StartsWith("C#");  // true</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>ToLower() / ToUpper()</h4>
-            <p>يحول النص إلى أحرف صغيرة أو كبيرة على التوالي.</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"ProgrAmminG".ToLower();  // "programming"
-"ProgrAmminG".ToUpper();  // "PROGRAMMING"</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Replace(old, new)</h4>
-            <p>
-              يستبدل كل ظهور لنص بآخر. لا يغير النص الأصلي (يرجع نسخة جديدة).
-            </p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"I love Java".Replace("Java", "C#");
-// "I love C#"
-
-"Hello World".Replace("World", "Students");
-// "Hello Students"</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Remove(start, count)</h4>
-            <p>يحذف عدد محدد من الأحرف بدءاً من موقع معين.</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"programming".Remove(3, 4);  // "proming"
-"programming".Remove(3);     // "pro"</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Trim()</h4>
-            <p>يحذف المسافات الزائدة من بداية ونهاية النص.</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"  Hello World  ".Trim();
-// "Hello World"</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Length</h4>
-            <p>يرجع عدد المحارف في السلسلة النصية (بما فيها المسافات).</p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>"Hello world".Length;  // 11</code></pre>
-            </div>
-          </div>
-
-          <div class="method-card">
-            <h4>Compare(str1, str2)</h4>
-            <p>
-              يقارن سلسلتين نصيتين. يرجع 0 إذا متساويتان، -1 إذا الأولى أصغر، 1
-              إذا أكبر.
-            </p>
-            <div class="code-block" style="margin: 0.5rem 0">
-              <pre><code>string.Compare("aab", "bab");    // -1
-string.Compare("aaba", "aab");   // 1
-string.Compare("aab", "AAB");  // -1 (حساس للحالة)</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="explain-box">
-          <h4>
-            <i class="fas fa-info-circle"></i> ملاحظة مهمة: السلاسل في C# غير
-            قابلة للتغيير Immutable
-          </h4>
-          <p>
-            كل عملية على string ترجع نصاً جديداً ولا تعدل النص الأصلي. هذا مهم
-            لفهم الأداء مع العمليات الكثيرة. استخدم StringBuilder للتعديلات
-            المتكررة.
-          </p>
-        </div>
-
-        <div class="explain-box success">
-          <h4><i class="fas fa-star"></i> تمرين شامل على السلاسل</h4>
-          <p>
-            برنامج يطلب إدخال جملة نصية ثم يطبع: الطول، الحرف عند index 2، بدون
-            مسافات زائدة، أحرف صغيرة، هل تبدأ بـ Hello، كلمة C#، موقع
-            Programming، إضافة Language، استبدال World، حذف C#، تقسيم إلى كلمات.
-          </p>
-        </div>
-      </div>
-
-      <!-- Topic 5: Constructors -->
-      <div class="content-section">
-        <h3><i class="fas fa-hammer"></i> 5. البانيات Constructors</h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-lightbulb"></i> ما هو Constructor؟</h4>
-          <p>
-            هو دالة خاصة يتم استدعاؤها تلقائياً عند إنشاء كائن باستخدام
-            <code>new</code>. يجب أن يكون اسمه مطابقاً لاسم الفئة ولا يملك نوع
-            إرجاع.
-          </p>
-        </div>
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>class Person
-{
-    public string Name;  // field
-    public int Age;      // field
-
-    // الباني الافتراضي (إذا لم نكتب بانياً يولده المترجم)
-    public Person()
-    {
-        Name = "Unknown";
-        Age = 0;
-    }
-
-    // الباني ذو المعاملات (Parameterized Constructor)
-    public Person(string name, int age)
-    {
-        Name = name;
-        Age = age;
-    }
-
-    // الباني مع قيم افتراضية
-    public Person(string name = "Unknown", int age = 0)
-    {
-        Name = name;
-        Age = age;
-    }
-}
-
-// الاستخدام:
-Person p1 = new Person();                    // Unknown, 0
-Person p2 = new Person("Rama", 20);         // Rama, 20
-Person p3 = new Person("Ali");              // Ali, 0 (العمر افتراضي)
-Person p4 = new Person(age: 25, name: "Sara"); // Named arguments</code></pre>
-        </div>
-
-        <div class="explain-box success">
-          <h4><i class="fas fa-link"></i> this Constructor Chaining</h4>
-          <p>
-            يستخدم <code>this</code> لاستدعاء باني آخر داخل نفس الفئة لتجنب
-            تكرار الكود.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <pre><code>class Person
-{
-    public string name;
-    public int age;
-
-    public Person() : this("unknown", 18)
-    {
-        // يستدعي الباني ذو المعاملات أولاً
-    }
-
-    public Person(string name, int age)
-    {
-        this.name = name;  // this يميز بين الحقل والمعامل
-        this.age = age;
-    }
-}
-
-// الاستخدام:
-Person p = new Person();  // name="unknown", age=18</code></pre>
-        </div>
-
-        <div class="explain-box warning">
-          <h4>
-            <i class="fas fa-exclamation-circle"></i> Overloading Constructors
-          </h4>
-          <p>
-            يمكن أن يكون هناك عدة بانيات بمعاملات مختلفة. المترجم يختار المناسب
-            حسب المعاملات الممررة.
-          </p>
-        </div>
-      </div>
-
-      <!-- Topic 6: Properties -->
-      <div class="content-section">
-        <h3><i class="fas fa-lock"></i> 6. الخصائص Properties</h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-shield-alt"></i> لماذا نستخدم Properties؟</h4>
-          <p>
-            توفر واجهة آمنة للوصول إلى الحقول الخاصة، مع إمكانية إضافة شروط
-            التحقق عند القراءة أو الكتابة.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - Full Property</span>
-          </div>
-          <pre><code>class Person
-{
-    private int age;  // حقل خاص
-
-    public int Age    // خاصية عامة
-    {
-        get { return age; }
-        set 
-        { 
-            if (value >= 0)
-                age = value;
-            else
-                Console.WriteLine("Enter a positive age!");
-        }
-    }
-}
-
-// الاستخدام:
-Person p = new Person();
-p.Age = 25;      // يستدعي set
-Console.WriteLine(p.Age);  // يستدعي get -> 25
-p.Age = -5;      // "Enter a positive age!"</code></pre>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - Auto Property</span>
-          </div>
-          <pre><code>class Person
-{
-    // المترجم ينشئ حقلاً خاصاً مخفياً تلقائياً
-    public int Age { get; set; }
-    public string Name { get; set; }
-}
-
-// تهيئة الكائن بالخصائص مباشرة:
-Person p = new Person { Name = "Ali", Age = 30 };
-
-// أو باستخدام الباني:
-Person p2 = new Person() { Name = "Rama", Age = 20 };</code></pre>
-        </div>
-
-        <div class="explain-box success">
-          <h4>
-            <i class="fas fa-check-circle"></i> الفرق بين Full و Auto Property
-          </h4>
-          <p>
-            <strong>Full Property:</strong> تستخدم عند الحاجة لشروط في
-            get/set.<br />
-            <strong>Auto Property:</strong> تستخدم للخصائص البسيطة بدون شروط.
-            المترجم ينشئ الحقل تلقائياً.
-          </p>
-        </div>
-      </div>
-      <!-- Topic 7: File I/O -->
-      <div class="content-section">
-        <h3><i class="fas fa-file-code"></i> 7. التعامل مع الملفات File I/O</h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-stream"></i> مفهوم Stream</h4>
-          <p>
-            الـ Stream هو طريق لتدفق البيانات بين المصدر والوجهة. البيانات تنتقل
-            على شكل سلسلة متتابعة من البايتات (Bytes).<br /><br />
-            <strong>Input Stream:</strong> لقراءة البيانات.<br />
-            <strong>Output Stream:</strong> لكتابة البيانات.
-          </p>
-        </div>
-
-        <div class="tabs-container">
-          <div class="tabs-nav">
-            <button class="tab-btn active" onclick="showTab('file1')">
-              FileStream
-            </button>
-            <button class="tab-btn" onclick="showTab('file2')">
-              StreamWriter
-            </button>
-            <button class="tab-btn" onclick="showTab('file3')">
-              StreamReader
-            </button>
-            <button class="tab-btn" onclick="showTab('file4')">
-              using Statement
-            </button>
-          </div>
-
-          <div id="file1" class="tab-content active">
-            <div class="explain-box">
-              <h4>FileStream - التحكم الكامل بالملف</h4>
-              <p>
-                يستخدم للتحكم المباشر بالبايتات. يتطلب تحويل النص إلى بايتات
-                باستخدام Encoding. يوفر تحكماً كاملاً في الوضع والوصول.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>using System.IO;
-using System.Text;
-
-// الكتابة باستخدام FileStream
-string path = "data.txt";
-string content = "Hello C# Programming World";
-
-using (FileStream fs = new FileStream(path, FileMode.Create))
-{
-    byte[] data = Encoding.UTF8.GetBytes(content);
-    fs.Write(data, 0, data.Length);
-}
-
-// القراءة باستخدام FileStream
-using (FileStream fs = new FileStream(path, FileMode.Open))
-{
-    byte[] data = new byte[fs.Length];
-    fs.Read(data, 0, data.Length);
-    string text = Encoding.UTF8.GetString(data);
-    Console.WriteLine(text);
-}</code></pre>
-            </div>
-            <table class="comparison-table">
-              <tr>
-                <th>FileMode</th>
-                <th>الوصف</th>
-              </tr>
-              <tr>
-                <td>Create</td>
-                <td>ينشئ ملف جديد (يحذف القديم إن وجد)</td>
-              </tr>
-              <tr>
-                <td>Open</td>
-                <td>يفتح ملف موجود</td>
-              </tr>
-              <tr>
-                <td>OpenOrCreate</td>
-                <td>يفتح أو ينشئ إن لم يكن موجوداً</td>
-              </tr>
-              <tr>
-                <td>Append</td>
-                <td>يضيف في نهاية الملف</td>
-              </tr>
-              <tr>
-                <td>CreateNew</td>
-                <td>ينشئ جديداً - يعطي خطأ إذا موجود</td>
-              </tr>
-            </table>
-            <table class="comparison-table">
-              <tr>
-                <th>FileAccess</th>
-                <th>الوصف</th>
-              </tr>
-              <tr>
-                <td>Read</td>
-                <td>قراءة فقط</td>
-              </tr>
-              <tr>
-                <td>Write</td>
-                <td>كتابة فقط</td>
-              </tr>
-              <tr>
-                <td>ReadWrite</td>
-                <td>قراءة وكتابة</td>
-              </tr>
-            </table>
-          </div>
-
-          <div id="file2" class="tab-content">
-            <div class="explain-box">
-              <h4>StreamWriter - الكتابة النصية السهلة</h4>
-              <p>
-                يتعامل مباشرة مع النصوص دون الحاجة لتحويل البايتات. يدعم الإلحاق
-                (Append). يضيف سطراً جديداً تلقائياً بـ WriteLine.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>// الكتابة مع الإلحاق (true = append)
-StreamWriter sw = new StreamWriter(
-    @"C:\Users\Desktop\notes.txt", true);
-
-sw.WriteLine("New Line Added");
-sw.Close();
-
-// أو باستخدام using (يفضل - يغلق تلقائياً)
-using (StreamWriter sw = new StreamWriter("file.txt"))
-{
-    sw.WriteLine("Hello World");
-    sw.WriteLine("Welcome to C#");
-}
- // برنامج إدخال متعدد الأسطر
-using (StreamWriter sw = new StreamWriter("notes.txt", true))
-{
-    Console.WriteLine("Enter text (type exit to stop):");
-    while (true)
-    {
-        string input = Console.ReadLine();
-        if (input == "exit") break;
-        sw.WriteLine(input);
-    }
-}</code></pre>
-            </div>
-            <div class="explain-box warning">
-              <h4>ملاحظة: true في البناء = Append</h4>
-              <p>
-                القيمة true تعني إضافة البيانات الجديدة إلى نهاية الملف الحالي
-                بدلاً من مسحه وإعادة الكتابة. false أو عدم التمرير = إعادة
-                الكتابة (مسح القديم).
-              </p>
-            </div>
-          </div>
-
-          <div id="file3" class="tab-content">
-            <div class="explain-box">
-              <h4>StreamReader - القراءة النصية</h4>
-              <p>
-                يستخدم لقراءة البيانات النصية من ملف سطراً بسطر أو بالكامل.
-                يتعامل مع ترميز النصوص تلقائياً.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>// قراءة سطر واحد
-StreamReader sr = new StreamReader("notes.txt");
-string line = sr.ReadLine();  // أول سطر فقط
-sr.Close();
-
-// قراءة حرف واحد
-StreamReader sr2 = new StreamReader("notes.txt");
-int charCode = sr2.Read();     // يرجع ASCII code
-char c = (char)charCode;       // 'h'
-sr2.Close();
-
-// قراءة الملف كاملاً سطراً بسطر
-using (StreamReader sr = new StreamReader("notes.txt"))
-{
-    string line;
-    while ((line = sr.ReadLine()) != null)
-    {
-        Console.WriteLine(line);
-    }
-}
-
-// قراءة الملف كاملاً دفعة واحدة
-using (StreamReader sr = new StreamReader("notes.txt"))
-{
-    string allText = sr.ReadToEnd();
-    Console.WriteLine(allText);
-}</code></pre>
-            </div>
-          </div>
-
-          <div id="file4" class="tab-content">
-            <div class="explain-box success">
-              <h4>using Statement - أفضل ممارسة</h4>
-              <p>
-                تضمن إغلاق الموارد تلقائياً حتى عند حدوث أخطاء. تُستخدم مع
-                StreamWriter و StreamReader و FileStream. المعنى: افتح المورد --
-                استخدمه -- أغلقه تلقائياً.
-              </p>
-            </div>
-            <div class="code-block">
-              <pre><code>// بدون using - يجب استدعاء Close() يدوياً
-StreamWriter sw = new StreamWriter("file.txt");
-sw.WriteLine("text");
-sw.Close();  // إذا نسيتها = تسرب موارد!
-
-// مع using - يغلق تلقائياً
-using (StreamWriter sw = new StreamWriter("file.txt"))
-{
-    sw.WriteLine("text");
-}  // يغلق تلقائياً هنا - حتى مع الأخطاء
-
-// نفس الشيء مع StreamReader
-using (StreamReader sr = new StreamReader("file.txt"))
-{
-    string content = sr.ReadToEnd();
-    Console.WriteLine(content);
-}  // يغلق تلقائياً</code></pre>
-            </div>
-            <div class="explain-box">
-              <h4>ملاحظة هامة</h4>
-              <p>
-                استخدام using مع StreamWriter في C# أفضل ممارسة لإدارة الملفات،
-                حيث يضمن إغلاق الملفات وتحرير الموارد تلقائياً حتى عند حدوث
-                أخطاء. يتم إنشاء كائن StreamWriter داخل كتلة using لضمان استدعاء
-                Close() عند الانتهاء.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Topic 8: Static -->
-      <div class="content-section">
-        <h3><i class="fas fa-bolt"></i> 8. الأعضاء الساكنة Static</h3>
-
-        <div class="explain-box">
-          <h4>
-            <i class="fas fa-info-circle"></i> الفرق بين Instance و Static
-          </h4>
-          <p>
-            <strong>Instance:</strong> لكل كائن نسخته الخاصة. يتم الوصول إليه
-            عبر الكائن.<br />
-            <strong>Static:</strong> نسخة واحدة مشتركة بين جميع الكائنات، تنتمي
-            للفئة نفسها لا للكائن. يتم الوصول إليه عبر اسم الفئة.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <pre><code>class Student
-{
-    public string name;           // instance - لكل طالب اسمه
-    public static int count = 0;  // static - عدد الطلاب مشترك
-
-    public Student()
-    {
-        count++;  // يزيد مع كل إنشاء كائن
-    }
-}
- // الاستخدام:
-Student s1 = new Student();
-Student s2 = new Student();
-Student s3 = new Student();
-
-Console.WriteLine(Student.count);  // 3
-// نصل إليه باسم الفئة لا الكائن</code></pre>
-        </div>
-
-        <div class="output-box">3</div>
-
-        <div class="explain-box success">
-          <h4><i class="fas fa-lightbulb"></i> متى نستخدم Static؟</h4>
-          <p>
-            نستخدمها لتخزين بيانات مشتركة عبر كل الكائنات. مثال: عدد الطلاب في
-            مدرسة، عدد مرات إنشاء كائن، إعدادات عامة للتطبيق.
-          </p>
-        </div>
-      </div>
-
-      <!-- Topic 9: Partial Classes -->
-      <div class="content-section">
-        <h3>
-          <i class="fas fa-puzzle-piece"></i> 9. الصفوف الجزئية Partial Classes
-        </h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-lightbulb"></i> ما هي Partial Class؟</h4>
-          <p>
-            تتيح تقسيم الفئة إلى أجزاء متعددة في ملفات منفصلة. عند التجميع يقوم
-            المترجم بدمجها في فئة واحدة. مفيدة جداً لفريق العمل وصيانة الكود
-            الكبير.
-          </p>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - الملف الأول: person.cs</span>
-          </div>
-          <pre><code>namespace ConsoleApplication29
-{
-    public partial class person
-    {
-        public string name { get; set; }
-        public int age { get; set; }
-        public string city { get; set; }
-        public string country { get; set; }
-    }
-}</code></pre>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - الملف الثاني: person2.cs</span>
-          </div>
-          <pre><code>namespace ConsoleApplication29
-{
-    public partial class person
-    {
-        public string fullinfo
-        {
-            get
-            {
-                return "name=" + name + " age=" + age + 
-                       " location=" + (city + " " + country);
-            }
-        }
-
-        public void print()
-        {
-            Console.WriteLine(fullinfo);
-        }
-    }
-}</code></pre>
-        </div>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C# - الملف التشغيلي: Program.cs</span>
-          </div>
-          <pre><code>class Program
-{
-    static void Main(string[] args)
-    {
-        person p = new person();
-        p.name = "ali";
-        p.age = 20;
-        p.city = "syria";
-        p.country = "damas";
-        p.print();  // name=ali age=20 location=syria damas
-    }
-}</code></pre>
-        </div>
-
-        <div class="explain-box warning">
-          <h4>ملاحظات مهمة:</h4>
-          <ul style="margin-right: 1.5rem">
-            <li>يجب أن تكون جميع الأجزاء داخل نفس الـ namespace</li>
-            <li>يجب أن يكون اسم الفئة متطابقاً في جميع الملفات</li>
-            <li>لا يمكن تعريف نفس العضو (حقل/دالة) مرتين</li>
-            <li>تُستخدم public partial class</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Topic 10: this keyword -->
-      <div class="content-section">
-        <h3><i class="fas fa-key"></i> 10. الكلمة المفتاحية this</h3>
-
-        <div class="explain-box">
-          <h4><i class="fas fa-info-circle"></i> استخدامات this</h4>
-          <p>تشير إلى الكائن الحالي. تستخدم لثلاثة أغراض رئيسية:</p>
-        </div>
-
-        <div class="tabs-container">
-          <div class="tabs-nav">
-            <button class="tab-btn active" onclick="showTab('this1')">
-              1. التمييز بين الأسماء
-            </button>
-            <button class="tab-btn" onclick="showTab('this2')">
-              2. استدعاء باني آخر
-            </button>
-            <button class="tab-btn" onclick="showTab('this3')">
-              3. تمرير الكائن الحالي
-            </button>
-          </div>
-          <div id="this1" class="tab-content active">
-            <div class="code-block">
-              <pre><code>class Person
-{
-    public string name;  // field
-
-    public Person(string name)  // parameter
-    {
-        this.name = name;  // this.name = الحقل, name = المعامل
-    }
-}
-
-// بدون this سيكون التخصيص خاطئاً:
-// name = name;  // لا يغير شيئاً!</code></pre>
-            </div>
-          </div>
-
-          <div id="this2" class="tab-content">
-            <div class="code-block">
-              <pre><code>class Person
-{
-    public string name;
-    public int age;
-
-    public Person() : this("unknown", 18)
-    {
-        // يستدعي الباني ذو المعاملات
-    }
-
-    public Person(string name, int age)
-    {
-        this.name = name;
-        this.age = age;
-    }
-}</code></pre>
-            </div>
-          </div>
-
-          <div id="this3" class="tab-content">
-            <div class="code-block">
-              <pre><code>class Me
-{
-    public void printme()
-    {
-        Console.WriteLine("This is me!");
-    }
-
-    public void callmyself()
-    {
-        call(this);  // تمرير الكائن الحالي
-    }
-
-    public void call(Me obj)
-    {
-        obj.printme();
-    }
-}</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="code">
-      <div class="section-header">
-        <h2><i class="fas fa-code"></i> أمثلة برمجية متكاملة</h2>
-        <p>أمثلة عملية شاملة تجمع عدة مفاهيم</p>
-      </div>
-
-      <div class="content-section">
-        <h3><i class="fas fa-calculator"></i> برنامج الآلة الحاسبة المتكامل</h3>
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>class Program
-{
-    static void Main(string[] args)
-    {
-        PrintGreeting();
-
-        Console.Write("Enter the first number: ");
-        int num1 = int.Parse(Console.ReadLine());
-
-        Console.Write("Enter the second number: ");
-        int num2 = int.Parse(Console.ReadLine());
-
-        Console.WriteLine("sum: " + Sum(num1, num2));
-        Console.WriteLine("subtract: " + Subtract(num1, num2));
-        Console.WriteLine("Multiply: " + Multiply(num1, num2));
-        Console.WriteLine("Divide: " + Divide(num1, num2));
-    }
-
-    public static void PrintGreeting()
-    {
-        Console.WriteLine("Hello! This is the math program..");
-    }
-
-    public static int Sum(int a, int b)
-    {
-        return a + b;
-    }
-
-    public static int Subtract(int a, int b)
-    {
-        return a - b;
-    }
-
-    public static int Multiply(int a, int b)
-    {
-        return a * b;
-    }
-
-    public static double Divide(int a, int b)
-    {
-        if (b == 0)
-        {
-            Console.WriteLine("Error: Cannot divide by zero!");
-            return 0;
-        }
-        return (double)a / b;
-    }
-}</code></pre>
-        </div>
-        <div class="output-box">
-          Hello! This is the math program..<br />
-          Enter the first number: 5<br />
-          Enter the second number: 2<br />
-          sum: 7<br />
-          subtract: 3<br />
-          Multiply: 10<br />
-          Divide: 2.5
-        </div>
-      </div>
-
-      <div class="content-section">
-        <h3><i class="fas fa-file-alt"></i> برنامج معالجة النصوص والملفات</h3>
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>using System;
-using System.IO;
-using System.Text;
-
-class Program
-{
-    static void Main(string[] args)
-    {
-        // إنشاء ملف وكتابة نص فيه
-        string path = "data.txt";
-        string content = "Hello C# Programming World";
- using (FileStream fs = new FileStream(path, FileMode.Create))
-        {
-            byte[] data = Encoding.UTF8.GetBytes(content);
-            fs.Write(data, 0, data.Length);
-        }
-
-        // قراءة النص من الملف
-        string text;
-        using (FileStream fs = new FileStream(path, FileMode.Open))
-        {
-            byte[] data = new byte[fs.Length];
-            fs.Read(data, 0, data.Length);
-            text = Encoding.UTF8.GetString(data);
-        }
-
-        Console.WriteLine("Original Text: [" + text + "]");
-        Console.WriteLine("Length: " + text.Length);
-        Console.WriteLine("Character at index 2: " + text[2]);
-
-        string trimmed = text.Trim();
-        Console.WriteLine("Trimmed: [" + trimmed + "]");
-        Console.WriteLine("ToLower: " + trimmed.ToLower());
-        Console.WriteLine("StartsWith "Hello": " + trimmed.StartsWith("Hello"));
-
-        string sub = trimmed.Substring(6, 2);
-        Console.WriteLine("Substring: " + sub);
-
-        int index = trimmed.IndexOf("Programming");
-        Console.WriteLine("IndexOf Programming: " + index);
-
-        string inserted = trimmed.Insert(6, "Language ");
-        Console.WriteLine("Insert: " + inserted);
-
-        string replaced = trimmed.Replace("World", "Students");
-        Console.WriteLine("Replace: " + replaced);
-
-        string removed = trimmed.Remove(6, 3);
-        Console.WriteLine("Remove: " + removed);
-
-        string[] words = trimmed.Split(' ');
-        Console.WriteLine("Split:");
-        foreach (string word in words)
-            Console.WriteLine(word);
-
-        int result = string.Compare("hello", "HELLO", true);
-        Console.WriteLine("Compare Result: " + result);
-    }
-}</code></pre>
-        </div>
-        <div class="output-box">
-          Original Text: [Hello C# Programming World]<br />
-          Length: 28<br />
-          Character at index 2: e<br />
-          Trimmed: [Hello C# Programming World]<br />
-          ToLower: hello c# programming world<br />
-          StartsWith "Hello": True<br />
-          Substring: C#<br />
-          IndexOf Programming: 9<br />
-          Insert: Hello Language C# Programming World<br />
-          Replace: Hello C# Programming Students<br />
-          Remove: Hello Programming World<br />
-          Split:<br />
-          Hello<br />
-          C#<br />
-          Programming<br />
-          World<br />
-          Compare Result: 0
-        </div>
-      </div>
-
-      <div class="content-section">
-        <h3>
-          <i class="fas fa-user-graduate"></i> نظام إدارة الطلاب (OOP متكامل)
-        </h3>
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>class Student
-{
-    // الحقول الخاصة
-    private string name;
-    private int age;
-
-    // الخصائص
-    public string Name
-    {
-        get { return name; }
-        set { name = value; }
-    }
-
-    public int Age
-    {
-        get { return age; }
-        set 
-        { 
-            if (value >= 0)
-                age = value;
-            else
-                Console.WriteLine("Age must be positive!");
-        }
-    }
-
-    // static - عدد الطلاب
-    public static int StudentCount = 0;
-
-    // Constructor
-    public Student(string name, int age)
-    {
-        this.name = name;
-        this.age = age;
-        StudentCount++;
-    }
-
-    // Method
-    public void DisplayInfo()
-    {
-        Console.WriteLine("Name: " + name + ", Age: " + age);
-    }
-}
-
-class Program
-{
-    static void Main(string[] args)
-    {
-        Student s1 = new Student("Ali", 20);
-        Student s2 = new Student("Rama", 22);
-        Student s3 = new Student("Sara", 19);
-
-        s1.DisplayInfo();
-        s2.DisplayInfo();
-
-        Console.WriteLine("Total Students: " + Student.StudentCount);  // 3
-    }
-}</code></pre>
-        </div>
-      </div>
-      <div class="content-section">
-        <h3><i class="fas fa-file-upload"></i> برنامج كتابة وقراءة ملف نصي</h3>
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><code>using System;
-using System.IO;
-
-class Program
-{
-    static void Main(string[] args)
-    {
-        // الكتابة في ملف
-        using (StreamWriter sw = new StreamWriter("notes.txt", true))
-        {
-            Console.WriteLine("Enter text (type exit to stop):");
-            while (true)
-            {
-                string input = Console.ReadLine();
-                if (input == "exit") break;
-                sw.WriteLine(input);
-            }
-        }
-
-        // القراءة من الملف
-        Console.WriteLine("
---- File Contents ---");
-        using (StreamReader sr = new StreamReader("notes.txt"))
-        {
-            string line;
-            while ((line = sr.ReadLine()) != null)
-            {
-                Console.WriteLine(line);
-            }
-        }
-    }
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="exercises">
-      <div class="section-header">
-        <h2><i class="fas fa-tasks"></i> تمارين وأنشطة تفاعلية</h2>
-        <p>تدرب على ما تعلمته مع هذه التمارين العملية</p>
-      </div>
-
-      <div class="content-section">
-        <h3><i class="fas fa-dumbbell"></i> تمارين مقترحة</h3>
-
-        <div class="explain-box">
-          <h4>التمرين 1: آلة حاسبة متقدمة</h4>
-          <p>
-            اكتب برنامج يطلب إدخال عددين ويقوم بالعمليات الأربعة مع التحقق من
-            القسمة على صفر. استخدم مفهوم Methods.
-          </p>
-        </div>
-
-        <div class="explain-box">
-          <h4>التمرين 2: معالجة النصوص</h4>
-          <p>
-            اكتب برنامج يطلب إدخال جملة نصية ثم: يحذف المسافات الزائدة، يحول
-            لأحرف كبيرة، يتحقق من بداية بـ "Hello"، يقسم إلى كلمات، يطبع أول 5
-            أحرف.
-          </p>
-        </div>
-
-        <div class="explain-box">
-          <h4>التمرين 3: نظام ملفات</h4>
-          <p>
-            أنشئ ملفاً نصياً باستخدام FileStream، اكتب نصاً فيه، اقرأه، ثم نفذ
-            عليه عمليات: الطباعة، الطول، الحرف عند index معين، Trim، ToLower،
-            StartsWith، Substring، IndexOf، Insert، Replace، Remove، Split،
-            Compare.
-          </p>
-        </div>
-
-        <div class="explain-box">
-          <h4>التمرين 4: فئة Person كاملة</h4>
-          <p>
-            أنشئ فئة Person تحتوي على: حقول خاصة، خصائص عامة (Full Properties)،
-            بانيات متعددة (مع overloading)، methods لطباعة المعلومات. استخدم
-            Partial Class لتقسيم الفئة على ملفين.
-          </p>
-        </div>
-
-        <div class="explain-box">
-          <h4>التمرين 5: عداد الكائنات</h4>
-          <p>
-            أنشئ فئة تحتوي على static field يعد عدد الكائنات المنشأة. اختبر
-            بإنشاء عدة كائنات وطباعة العدد.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div
-        style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1rem"
-      >
-        <i class="fas fa-graduation-cap"></i>
-        برمجة 2 - C# | منصة دراسية شاملة
-      </div>
-      <div style="font-size: 1rem; color: var(--text-muted)">
-        جميع المحاضرات النظرية والعملية | السنة الثانية - كلية الحاسوب
-      </div>
-      <div class="footer-designer">Designed by Hamza Omar</div>
-    </footer>
-
-    <script>
-      function showTab(tabId) {
-        // Hide all tab contents
-        var contents = document.querySelectorAll(".tab-content");
-        contents.forEach(function (content) {
-          content.classList.remove("active");
-        });
-
-        // Remove active from all buttons
-        var buttons = document.querySelectorAll(".tab-btn");
-        buttons.forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // Show selected tab
-        document.getElementById(tabId).classList.add("active");
-
-        // Add active to clicked button
-        event.target.classList.add("active");
-      }
-
-      // Smooth scroll for navigation
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          document.querySelector(this.getAttribute("href")).scrollIntoView({
-            behavior: "smooth",
-          });
-        });
-      });
-    </script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
